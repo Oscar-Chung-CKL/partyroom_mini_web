@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rainbow Links</title>
+
+  <!-- Rainbow theme styles -->
+  <style>
+    :root{
+      --bg-gradient: linear-gradient(135deg,
+        #ff3e3e 0%, #ff8a00 16%, #ffd300 32%,
+        #25d366 48%, #00bcd4 64%, #3f51b5 80%, #9c27b0 100%);
+      --button-bg: #ffffff;
+      --button-text: #1f1f1f;
+      --button-radius: 14px;
+      --button-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg-gradient) fixed;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width: min(900px, 92vw);
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.35);
+      overflow: hidden;
+    }
+
+    .card-header{
+      padding: 22px 28px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      font-size: 1.1rem;
+      background: rgba(0,0,0,.18);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      padding: 24px;
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      text-decoration:none;
+      background: var(--button-bg);
+      color: var(--button-text);
+      border-radius: var(--button-radius);
+      box-shadow: var(--button-shadow);
+      padding: 14px 16px;
+      font-weight: 600;
+      transition: transform .12s ease, box-shadow .12s ease, border .12s ease;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    /* Rainbow border using gradient */
+    .btn::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius: calc(var(--button-radius) + 2px);
+      padding:2px;
+      background: conic-gradient(
+        #ff3e3e, #ff8a00, #ffd300, #25d366, #00bcd4, #3f51b5, #9c27b0, #ff3e3e);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+    }
+
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(0,0,0,.22);
+      border-color: rgba(0,0,0,.05);
+    }
+
+    .btn span.name{ display:block; }
+    .btn span.chevron{ color:#8a8a8a; font-size:1.1rem; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Rainbow links">
+    <div class="card-header">Alphabetical Rainbow Link Buttons</div>
+
+    <section class="grid" role="list">
+      <!-- Sorted A–Z -->
+      <a class="btn" href="https://www.youtube.com/watch?v=Jlhw_CTc6rc" target="_blank" rel="noopener">
+        <span class="name">Adrian Tong</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=JuRD8gSdmps" target="_blank" rel="noopener">
+        <span class="name">Amit Grandhi</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=RHK2wS42KwI&amp;themeRefresh=1" target="_blank" rel="noopener">
+        <span class="name">Anson Chan</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=QNdeuJ1VHxg" target="_blank" rel="noopener">
+        <span class="name">Anson Kan</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=Jg-B3w5per4" target="_blank" rel="noopener">
+        <span class="name">Cheire Lam</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=90w2RegGf9w" target="_blank" rel="noopener">
+        <span class="name">Gillian Tang</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.a1driving.com.hk/course/dic.php?gad_source=1&amp;gad_campaignid=20578498261&amp;gclid=Cj0KCQiA6Y7KBhCkARIsAOxhqtP1g6tyy-DxkNj2lBSEUU5LsEhSEhaY2EcLgsjC9ilN68niDa-H9MMaAhk2EALw_wcB" target="_blank" rel="noopener">
+        <span class="name">Hadrian Leung</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=PsdVqyModgs" target="_blank" rel="noopener">
+        <span class="name">Jacob Woo</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://qf.hksm.com.hk/landing/index.php?gad_source=1&amp;gad_campaignid=20455284229&amp;gclid=Cj0KCQiA6Y7KBhCkARIsAOxhqtNQU-mEtxdBZagEq4V2p6qe7f7kxFkG3e3WYMZuoN_Ps2redSwDtbsaAittEALw_wcB" target="_blank" rel="noopener">
+        <span class="name">Kit Chan</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=ooOELrGMn14" target="_blank" rel="noopener">
+        <span class="name">Leo Lai</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=zwDvF0NtgdU" target="_blank" rel="noopener">
+        <span class="name">Maggie Gu</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=w6klaZ1-Jv0" target="_blank" rel="noopener">
+        <span class="name">Marco Zhang</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=mVCC0MBT6bEct" target="_blank" rel="noopener">
+        <span class="name">Sammi Ho</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=phuiiNCxRMg" target="_blank" rel="noopener">
+        <span class="name">Vicky Li</span><span class="chevron">↗</span>
+      </a>
+
+      <a class="btn" href="https://www.youtube.com/watch?v=Nzv-tzU-UAw" target="_blank" rel="noopener">
+        <span class="name">Vicky Wu</span><span class="chevron">↗</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
+``
